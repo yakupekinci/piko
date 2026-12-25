@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piko: Gölet Bulmacası</title>
+<meta name="claude:search" content="Piko: Gölet Bulmacası oyununun Türkçe indirme sayfası. Ziyaretçi sayfadaki küçük göleti oynar, App Store'dan oyunu indirir ya da Android testine katılır.">
+<meta name="description" content="Bastığın yaprak batar. Piko'yu pembe çiçeğe ulaştır. 36 bölüm, 5 harita, reklamsız ve çevrimdışı.">
+<meta name="apple-itunes-app" content="app-id=6849640653">
+<meta name="theme-color" content="#008ca4">
+<link rel="canonical" href="https://yakupekinci.github.io/piko/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yakupekinci.github.io/piko/">
+<meta property="og:title" content="Piko: Gölet Bulmacası">
+<meta property="og:description" content="Bastığın yaprak batar. Piko'yu çiçeğe ulaştırabilir misin?">
+<meta property="og:image" content="https://yakupekinci.github.io/piko/img/kapak.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/frog.webp" type="image/webp">
+<link rel="preload" href="font/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Fredoka;src:url(font/fredoka-latin-ext.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Fredoka;src:url(font/fredoka-latin.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02DC,U+2000-206F,U+2122}
+:root{--ink:#0b3c48;--cream:#fff3cf;--sun:#ffcb45;--sun-edge:#b9620c;--water:#009cac;--deep:#00658a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--deep);color:#fff;font:400 1.0625rem/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+img{display:block}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--cream);outline-offset:4px}
+
+.pond{position:relative;isolation:isolate;min-height:100svh;display:grid;align-content:center;justify-items:center;gap:clamp(8px,1.6svh,18px);padding:14px 18px 22px;background:linear-gradient(#008ca4,var(--water) 45%,var(--deep))}
+.leaf{position:absolute;z-index:-1;width:clamp(120px,36vw,350px);height:auto;pointer-events:none}
+.tl{top:0;left:0}.tr{top:0;right:0;width:clamp(96px,28vw,280px)}.bl{bottom:0;left:0;width:clamp(104px,28vw,290px)}.br{bottom:0;right:0;width:clamp(110px,30vw,310px)}
+.intro{display:grid;justify-items:center;gap:8px;text-align:center}
+.logo{width:clamp(130px,21svh,250px);height:auto}
+h1{font-size:clamp(1.55rem,6.6vw,2rem);font-weight:600;line-height:1.12;max-width:15ch;text-wrap:balance}
+.intro p{font-size:1.0625rem;max-width:32ch;text-wrap:balance}
+
+.game{width:min(100%,350px,46svh)}
+.board{position:relative;display:grid;grid-template-columns:repeat(3,1fr);aspect-ratio:1/.96}
+.pad{appearance:none;position:relative;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer;border-radius:50%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pad img{width:80%;height:auto;transition:transform .4s ease-in,opacity .4s ease-in}
+.pad::before{content:"";position:absolute;inset:4% 1%;border-radius:50%;border:3px solid transparent;transition:border-color .2s}
+.pad.open::before{border-color:#fdfbd0;box-shadow:0 0 14px #fdfbd0aa}
+.pad.gone{pointer-events:none}
+.pad.gone img{transform:scale(.7) translateY(12%);opacity:0}
+.gap{visibility:hidden}
+.pad.no img{animation:no .3s}
+@keyframes no{25%{transform:translateX(-5%)}75%{transform:translateX(5%)}}
+.frog{position:absolute;left:0;top:0;width:33.333%;height:33.333%;pointer-events:none;transition:transform .38s cubic-bezier(.45,.05,.4,1)}
+.frog img{position:absolute;left:18%;bottom:34%;width:64%;height:auto}
+.frog.hop img{animation:hop .38s}
+@keyframes hop{45%{transform:translateY(-34%) scale(1.12)}85%{transform:scaleY(.92)}}
+.say{min-height:3.2em;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:center;text-align:center;font-weight:500;line-height:1.35}
+.again{appearance:none;border:0;background:var(--ink);color:#fff;font:600 1rem/1 Fredoka,sans-serif;padding:0 18px;min-height:44px;border-radius:22px;cursor:pointer}
+
+.get{display:grid;gap:12px;justify-items:center;width:min(100%,350px)}
+.btn{display:grid;place-items:center;width:100%;min-height:58px;padding:8px 20px;border-radius:30px;background:var(--sun);color:var(--ink);box-shadow:0 5px 0 var(--sun-edge);font-weight:600;font-size:1.25rem;line-height:1.15;text-align:center;text-decoration:none}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sun-edge)}
+.alt{font-weight:500;padding:8px;min-height:44px;display:inline-grid;place-items:center}
+.won .get .btn{animation:bump .5s 2}
+@keyframes bump{50%{transform:scale(1.05)}}
+[data-os=android] .ios,[data-os=ios] .droid{display:none}
+.droid.btn{background:var(--cream);box-shadow:0 5px 0 #a98f4a}
+.qr{display:none}
+
+main section{padding:clamp(44px,8vw,84px) 20px}
+.in{width:min(100%,980px);margin-inline:auto}
+h2{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:600;line-height:1.1;text-wrap:balance}
+.facts{background:var(--cream);color:var(--ink)}
+.facts ul{margin-top:26px;display:grid;gap:20px}
+.facts li{font-size:1.0625rem;max-width:36ch}
+.facts b{display:block;font-size:1.375rem;font-weight:600;line-height:1.25}
+main .maps{padding:0}
+.maps li{padding:22px 20px}
+.maps .in{display:grid;gap:2px}
+.maps h3{font-size:1.5rem;font-weight:600;line-height:1.2}
+.m1{background:#3f7d10}.m2{background:#a8432f}.m3{background:#14633f}.m4{background:#1f6fa8}.m5{background:#3b2a86}
+.android{background:var(--ink)}
+.android ol{counter-reset:s;margin:24px 0 28px;display:grid;gap:16px}
+.android li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+.android li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--sun);color:var(--ink);font-weight:600;font-size:1.25rem}
+.android li span{padding-top:7px;max-width:50ch}
+.android .btn{max-width:350px}
+footer{background:var(--ink);padding:0 20px 34px}
+footer .in{border-top:1px solid #ffffff3d;padding-top:20px;display:flex;flex-wrap:wrap;gap:0 22px;align-items:center}
+footer a{min-height:44px;display:inline-grid;place-items:center}
+
+@media(max-height:620px) and (max-width:859px){.pond{gap:6px;padding-block:8px 14px}.logo{width:104px}h1{font-size:1.3rem;max-width:none}.intro{gap:4px}.intro p{font-size:1rem}.game{width:min(100%,41svh)}.say{min-height:44px}.btn{min-height:50px}}
+@media(min-width:860px){
+ .pond{grid-template-columns:minmax(0,430px) minmax(0,470px);grid-template-areas:"i g" "c g";justify-content:center;column-gap:clamp(40px,7vw,110px);row-gap:26px;align-content:center;padding:40px}
+ .intro{grid-area:i;align-self:end;justify-self:start;justify-items:start;text-align:left;gap:14px}
+ .logo{width:270px}
+ h1{font-size:2.75rem}.intro p{font-size:1.25rem}
+ .game{grid-area:g;align-self:center;width:min(100%,470px,66svh)}
+ .get{grid-area:c;align-self:start;justify-self:start}
+ [data-os=other] .qr{display:flex;gap:16px;align-items:center;margin-top:6px}
+ .qr img{width:104px;height:104px;border-radius:10px}
+ .facts ul{grid-template-columns:repeat(3,1fr)}
+ .maps .in{grid-template-columns:300px 1fr;align-items:baseline}
+}
+@media(prefers-reduced-motion:reduce){*,::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script>
+{const u=navigator.userAgent;document.documentElement.dataset.os=/android/i.test(u)?'android':/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'ios':'other'}
+</script>
+</head>
+<body>
+<main>
+<div class="pond" id="oyna">
+  <img class="leaf tl" src="img/tl.webp" width="420" height="560" alt="">
+  <img class="leaf tr" src="img/tr.webp" width="330" height="560" alt="">
+  <img class="leaf bl" src="img/bl.webp" width="330" height="520" alt="">
+  <img class="leaf br" src="img/br.webp" width="360" height="560" alt="">
+  <div class="intro">
+    <img class="logo" src="img/logo.webp" width="520" height="345" alt="Piko">
+    <h1>Piko'yu çiçeğe ulaştırabilir misin?</h1>
+    <p>Bastığın yaprak batar. Hepsine bir kez bas, çiçeği sona bırak.</p>
+  </div>
+  <div class="game">
+    <div class="board" id="board" role="group" aria-label="Oynanabilir küçük gölet"></div>
+    <div class="say"><span id="say" role="status">Parlayan yaprağa dokun.</span><button class="again" id="again" hidden>Baştan dene</button></div>
+  </div>
+  <div class="get" id="indir">
+    <a class="btn ios" href="https://apps.apple.com/app/id6849640653">App Store'dan ücretsiz indir</a>
+    <a class="btn droid" href="#android">Android testine katıl</a>
+    <div class="qr"><img src="img/qr.svg" alt="Bu sayfayı telefonda açan karekod"><span>Telefonunun kamerasıyla okut, oyunu oradan indir.</span></div>
+  </div>
+</div>
+
+<section class="facts"><div class="in">
+  <h2>Sakin bir gölet, kafa yoran bulmacalar</h2>
+  <ul>
+    <li><b>Reklam yok</b>Hesap açman da gerekmez. Oyun kişisel veri toplamaz.</li>
+    <li><b>İnternetsiz oynanır</b>Metroda, uçakta, köyde. İlerlemen telefonunda saklanır.</li>
+    <li><b>Aksolotl Lila da burada</b>İlk 7 bölümü bitir, Piko'nun yerine onunla zıpla.</li>
+  </ul>
+</div></section>
+
+<section class="maps" aria-label="Haritalar"><ul>
+  <li class="m1"><div class="in"><h3>Nilüfer Gölü</h3><p>Zıplamayı burada öğrenirsin. Bastığın yaprak batar.</p></div></li>
+  <li class="m2"><div class="in"><h3>Mercan Koyu</h3><p>Akıntı okları Piko'yu sürükler.</p></div></li>
+  <li class="m3"><div class="in"><h3>Ateşböceği Ormanı</h3><p>Yolunu ateşböceğinin ışığıyla bulursun.</p></div></li>
+  <li class="m4"><div class="in"><h3>Buzul Gölü</h3><p>Buzda durmak yok, Piko kayar.</p></div></li>
+  <li class="m5"><div class="in"><h3>Yıldız Lagünü</h3><p>Portallar seni taşır ama yalnızca bir kez.</p></div></li>
+</ul></section>
+
+<section class="android" id="android"><div class="in">
+  <h2>Android'de ilk oynayanlardan ol</h2>
+  <ol>
+    <li><span>Instagram'dan bize “PİKO” yaz.</span></li>
+    <li><span>Google Play'de kullandığın e-posta adresini gönder. Seni teste ekleyip bağlantıyı yollayalım.</span></li>
+    <li><span>Oyunu kur ve en az 14 gün testte kal. Google, oyunu herkese açmamız için bunu istiyor.</span></li>
+  </ol>
+  <a class="btn" href="https://ig.me/m/arxes.studios">Instagram'dan yaz</a>
+</div></section>
+</main>
+<footer><div class="in">
+  <span>© 2026 Arxes Studios</span>
+  <a href="privacy.html">Gizlilik politikası</a>
+  <a href="https://www.instagram.com/arxes.studios/">Instagram</a>
+  <a href="https://www.youtube.com/@arxesstudios">YouTube</a>
+  <a href="mailto:arxes.studios@gmail.com">arxes.studios@gmail.com</a>
+</div></footer>
+<script>
+{
+// F çiçek, P yaprak, S başlangıç, . boş su
+const MAP=['FPS','PP.','PPP'], $=i=>document.getElementById(i), board=$('board'), say=$('say'), again=$('again');
+let at,left,pads,frog,over;
+const cell=(x,y)=>pads.find(p=>p.x===x&&p.y===y&&!p.gone);
+// Her yönde kalan ilk yaprağa zıplanır; çiçek en sona kadar kapalıdır.
+const moves=()=>[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>{
+  for(let x=at.x+dx,y=at.y+dy;x>=0&&y>=0&&x<3&&y<3;x+=dx,y+=dy){const p=cell(x,y);if(p)return p}
+}).filter(p=>p&&(p.t!=='F'||left===0));
+const place=()=>frog.style.transform=`translate(${at.x*100}%,${at.y*100}%)`;
+function mark(){
+  const m=over?[]:moves();
+  pads.forEach(p=>{p.el.classList.toggle('open',m.includes(p));p.el.setAttribute('aria-disabled',!m.includes(p))});
+  return m;
+}
+function hop(p){
+  if(over||p===at)return;
+  if(!moves().includes(p)){
+    if(p.t==='F')say.textContent=`Çiçek sona kalsın. Önünde ${left} yaprak var.`;
+    p.el.classList.remove('no');void p.el.offsetWidth;p.el.classList.add('no');return;
+  }
+  at.gone=true;at.el.classList.add('gone');at.el.tabIndex=-1;
+  at=p;place();frog.classList.remove('hop');void frog.offsetWidth;frog.classList.add('hop');
+  if(p.t==='F'){over=true;say.textContent='Geçtin! Oyunda 36 bölüm var.';again.textContent='Yeniden oyna';again.hidden=false;document.body.classList.add('won');mark();return}
+  left--;
+  const m=mark();
+  if(!m.length){over=true;say.textContent='Yolun kapandı.';again.textContent='Baştan dene';again.hidden=false}
+  else say.textContent=left?`Çiçeğe ${left+1} zıplama kaldı.`:'Şimdi çiçeğe!';
+}
+function start(){
+  board.textContent='';pads=[];over=false;again.hidden=true;document.body.classList.remove('won');
+  say.textContent='Parlayan yaprağa dokun.';
+  MAP.forEach((r,y)=>[...r].forEach((t,x)=>{
+    const el=document.createElement(t==='.'?'span':'button');el.className=t==='.'?'gap':'pad';board.append(el);
+    if(t==='.')return;
+    const i=new Image();i.src='img/'+(t==='F'?'flower':(x+y)%2?'pad':'pad2')+'.webp';i.alt='';el.append(i);
+    el.type='button';el.setAttribute('aria-label',(t==='F'?'Çiçek':'Yaprak')+`, ${y+1}. sıra ${x+1}. sütun`);
+    const p={x,y,t,el};pads.push(p);el.onclick=()=>hop(p);
+  }));
+  at=pads.find(p=>p.t==='S');left=pads.length-2;
+  frog=document.createElement('div');frog.className='frog';frog.innerHTML='<img src="img/frog.webp" alt="">';board.append(frog);
+  place();mark();
+}
+again.onclick=start;start();
+}
+</script>
+</body>
+</html>
