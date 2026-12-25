@@ -20,7 +20,7 @@
 <style>
 @font-face{font-family:Fredoka;src:url(font/fredoka-latin-ext.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
 @font-face{font-family:Fredoka;src:url(font/fredoka-latin.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02DC,U+2000-206F,U+2122}
-:root{--ink:#0b3c48;--cream:#fff3cf;--sun:#ffcb45;--sun-edge:#b9620c;--water:#009cac;--deep:#00658a}
+:root{--ink:#0b3c48;--cream:#fff3cf;--sun:#ffcb45;--sun-edge:#b9620c;--water:#00a2b1;--deep:#00658a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--deep);color:#fff;font:400 1.0625rem/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip}
@@ -30,9 +30,9 @@ img{display:block}
 a{color:inherit;text-underline-offset:.2em}
 :focus-visible{outline:3px solid var(--cream);outline-offset:4px}
 
-.pond{position:relative;isolation:isolate;min-height:100svh;display:grid;align-content:center;justify-items:center;gap:clamp(8px,1.6svh,18px);padding:14px 18px 22px;background:linear-gradient(#008ca4,var(--water) 45%,var(--deep))}
-.leaf{position:absolute;z-index:-1;width:clamp(120px,36vw,350px);height:auto;pointer-events:none}
-.tl{top:0;left:0}.tr{top:0;right:0;width:clamp(96px,28vw,280px)}.bl{bottom:0;left:0;width:clamp(104px,28vw,290px)}.br{bottom:0;right:0;width:clamp(110px,30vw,310px)}
+.pond{position:relative;isolation:isolate;min-height:100svh;display:grid;align-content:center;justify-items:center;gap:clamp(8px,1.6svh,18px);padding:14px 18px 22px;background:linear-gradient(#0091a9,var(--water) 45%,#0083a0)}
+.leaf{position:absolute;z-index:-1;width:clamp(150px,44vw,440px);height:auto;pointer-events:none}
+.tl{top:0;left:0}.tr{top:0;right:0;width:clamp(106px,31vw,320px)}.bl{bottom:0;left:0;width:clamp(112px,31vw,340px)}.br{bottom:0;right:0;width:clamp(106px,30vw,320px)}
 .intro{display:grid;justify-items:center;gap:8px;text-align:center}
 .logo{width:clamp(130px,21svh,250px);height:auto}
 h1{font-size:clamp(1.55rem,6.6vw,2rem);font-weight:600;line-height:1.12;max-width:15ch;text-wrap:balance}
@@ -50,7 +50,7 @@ h1{font-size:clamp(1.55rem,6.6vw,2rem);font-weight:600;line-height:1.12;max-widt
 .pad.no img{animation:no .3s}
 @keyframes no{25%{transform:translateX(-5%)}75%{transform:translateX(5%)}}
 .frog{position:absolute;left:0;top:0;width:33.333%;height:33.333%;pointer-events:none;transition:transform .38s cubic-bezier(.45,.05,.4,1)}
-.frog img{position:absolute;left:18%;bottom:34%;width:64%;height:auto}
+.frog img{position:absolute;left:17%;bottom:36%;width:66%;height:auto}
 .frog.hop img{animation:hop .38s}
 @keyframes hop{45%{transform:translateY(-34%) scale(1.12)}85%{transform:scaleY(.92)}}
 .say{min-height:3.2em;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:center;text-align:center;font-weight:500;line-height:1.35}
@@ -73,12 +73,16 @@ h2{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:600;line-height:1.1;text-wrap:
 .facts ul{margin-top:26px;display:grid;gap:20px}
 .facts li{font-size:1.0625rem;max-width:36ch}
 .facts b{display:block;font-size:1.375rem;font-weight:600;line-height:1.25}
+.lila{background:#ffc9df;color:#5b1840}
+.lila .in{display:grid;gap:24px;align-items:center}
+.lila img{width:min(72%,380px);height:auto;margin-inline:auto}
+.lila p{margin-top:14px;max-width:46ch;font-size:1.125rem}
 main .maps{padding:0}
 .maps li{padding:22px 20px}
-.maps .in{display:grid;gap:2px}
+.maps .in{display:grid;grid-template-columns:76px 1fr;gap:2px 18px;align-items:center}.maps img{width:76px;height:auto;grid-row:1/3}.maps h3{align-self:end}.maps p{align-self:start}
 .maps h3{font-size:1.5rem;font-weight:600;line-height:1.2}
 .m1{background:#3f7d10}.m2{background:#a8432f}.m3{background:#14633f}.m4{background:#1f6fa8}.m5{background:#3b2a86}
-.android{background:var(--ink)}
+.android{scroll-margin-top:0;background:var(--ink)}
 .android ol{counter-reset:s;margin:24px 0 28px;display:grid;gap:16px}
 .android li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
 .android li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--sun);color:var(--ink);font-weight:600;font-size:1.25rem}
@@ -99,7 +103,8 @@ footer a{min-height:44px;display:inline-grid;place-items:center}
  [data-os=other] .qr{display:flex;gap:16px;align-items:center;margin-top:6px}
  .qr img{width:104px;height:104px;border-radius:10px}
  .facts ul{grid-template-columns:repeat(3,1fr)}
- .maps .in{grid-template-columns:300px 1fr;align-items:baseline}
+ .maps .in{grid-template-columns:104px 270px 1fr;column-gap:28px}.maps img{width:104px;grid-row:auto}.maps h3,.maps p{align-self:center}
+ .lila .in{grid-template-columns:380px 1fr;gap:64px;text-align:left}
 }
 @media(prefers-reduced-motion:reduce){*,::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -110,10 +115,10 @@ footer a{min-height:44px;display:inline-grid;place-items:center}
 <body>
 <main>
 <div class="pond" id="oyna">
-  <img class="leaf tl" src="img/tl.webp" width="420" height="560" alt="">
-  <img class="leaf tr" src="img/tr.webp" width="330" height="560" alt="">
-  <img class="leaf bl" src="img/bl.webp" width="330" height="520" alt="">
-  <img class="leaf br" src="img/br.webp" width="360" height="560" alt="">
+  <img class="leaf tl" src="img/tl.webp" width="480" height="360" alt="">
+  <img class="leaf tr" src="img/tr.webp" width="340" height="350" alt="">
+  <img class="leaf bl" src="img/bl.webp" width="370" height="400" alt="">
+  <img class="leaf br" src="img/br.webp" width="330" height="370" alt="">
   <div class="intro">
     <img class="logo" src="img/logo.webp" width="520" height="345" alt="Piko">
     <h1>Piko'yu çiçeğe ulaştırabilir misin?</h1>
@@ -133,18 +138,23 @@ footer a{min-height:44px;display:inline-grid;place-items:center}
 <section class="facts"><div class="in">
   <h2>Sakin bir gölet, kafa yoran bulmacalar</h2>
   <ul>
+    <li><b>36 bölüm, 5 harita</b>Bir de her gün değişen günün göleti var.</li>
     <li><b>Reklam yok</b>Hesap açman da gerekmez. Oyun kişisel veri toplamaz.</li>
     <li><b>İnternetsiz oynanır</b>Metroda, uçakta, köyde. İlerlemen telefonunda saklanır.</li>
-    <li><b>Aksolotl Lila da burada</b>İlk 7 bölümü bitir, Piko'nun yerine onunla zıpla.</li>
   </ul>
 </div></section>
 
+<section class="lila"><div class="in">
+  <img src="img/lila.webp" width="610" height="508" alt="Lila, turkuaz fularlı pembe bir aksolotl" loading="lazy">
+  <div><h2>Lila da gölete atlıyor</h2><p>İlk 7 bölümü bitirince aksolotl Lila açılır. Kazandığın altın ve elmaslarla şapka, iz ve gölet teması alırsın. Gerçek para harcamazsın.</p></div>
+</div></section>
+
 <section class="maps" aria-label="Haritalar"><ul>
-  <li class="m1"><div class="in"><h3>Nilüfer Gölü</h3><p>Zıplamayı burada öğrenirsin. Bastığın yaprak batar.</p></div></li>
-  <li class="m2"><div class="in"><h3>Mercan Koyu</h3><p>Akıntı okları Piko'yu sürükler.</p></div></li>
-  <li class="m3"><div class="in"><h3>Ateşböceği Ormanı</h3><p>Yolunu ateşböceğinin ışığıyla bulursun.</p></div></li>
-  <li class="m4"><div class="in"><h3>Buzul Gölü</h3><p>Buzda durmak yok, Piko kayar.</p></div></li>
-  <li class="m5"><div class="in"><h3>Yıldız Lagünü</h3><p>Portallar seni taşır ama yalnızca bir kez.</p></div></li>
+  <li class="m1"><div class="in"><img src="img/pad.webp" alt="" loading="lazy"><h3>Nilüfer Gölü</h3><p>Zıplamayı burada öğrenirsin. Bastığın yaprak batar.</p></div></li>
+  <li class="m2"><div class="in"><img src="img/mercan.webp" alt="" loading="lazy"><h3>Mercan Koyu</h3><p>Akıntı okunun üstündeysen yalnızca gösterdiği yöne zıplarsın.</p></div></li>
+  <li class="m3"><div class="in"><img src="img/orman.webp" alt="" loading="lazy"><h3>Ateşböceği Ormanı</h3><p>Gizli kütüğü görmek için önce ateşböceğini yak.</p></div></li>
+  <li class="m4"><div class="in"><img src="img/buz.webp" alt="" loading="lazy"><h3>Buzul Gölü</h3><p>Buzda durmak yok, Piko kayar.</p></div></li>
+  <li class="m5"><div class="in"><img src="img/yildiz.webp" alt="" loading="lazy"><h3>Yıldız Lagünü</h3><p>Portallar seni karşıya taşır, ama yalnızca bir kez.</p></div></li>
 </ul></section>
 
 <section class="android" id="android"><div class="in">
