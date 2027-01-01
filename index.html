@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Piko: Gölet Bulmacası</title>
 <meta name="claude:search" content="Piko: Gölet Bulmacası oyununun Türkçe indirme sayfası. Ziyaretçi sayfadaki küçük göleti oynar, App Store'dan oyunu indirir ya da Android testine katılır.">
-<meta name="description" content="Bastığın yaprak batar. Piko'yu pembe çiçeğe ulaştır. 36 bölüm, 5 harita, reklamsız ve çevrimdışı.">
+<meta name="description" content="Bastığın yaprak batar. Piko'yu pembe çiçeğe ulaştır. 50 bölüm, 6 harita, zorunlu reklam yok, çevrimdışı oynanır.">
 <meta name="apple-itunes-app" content="app-id=6849640653">
 <meta name="theme-color" content="#008ca4">
 <link rel="canonical" href="https://yakupekinci.github.io/piko/">
@@ -81,7 +81,7 @@ main .maps{padding:0}
 .maps li{padding:22px 20px}
 .maps .in{display:grid;grid-template-columns:76px 1fr;gap:2px 18px;align-items:center}.maps img{width:76px;height:auto;grid-row:1/3}.maps h3{align-self:end}.maps p{align-self:start}
 .maps h3{font-size:1.5rem;font-weight:600;line-height:1.2}
-.m1{background:#3f7d10}.m2{background:#a8432f}.m3{background:#14633f}.m4{background:#1f6fa8}.m5{background:#3b2a86}
+.m1{background:#3f7d10}.m2{background:#a8432f}.m3{background:#14633f}.m4{background:#1f6fa8}.m5{background:#3b2a86}.m6{background:#8f3a12}
 .android{scroll-margin-top:0;background:var(--ink)}
 .android ol{counter-reset:s;margin:24px 0 28px;display:grid;gap:16px}
 .android li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
@@ -138,15 +138,15 @@ footer a{min-height:44px;display:inline-grid;place-items:center}
 <section class="facts"><div class="in">
   <h2>Sakin bir gölet, kafa yoran bulmacalar</h2>
   <ul>
-    <li><b>36 bölüm, 5 harita</b>Bir de her gün değişen günün göleti var.</li>
-    <li><b>Reklam yok</b>Hesap açman da gerekmez. Oyun kişisel veri toplamaz.</li>
+    <li><b>50 bölüm, 6 harita</b>Bir de her gün değişen günün göleti var.</li>
+    <li><b>Zorunlu reklam yok</b>Hesap açman da gerekmez. iPhone sürümünde istersen ödüllü reklam izlersin; reklam verileri gizlilik politikasında anlatılır.</li>
     <li><b>İnternetsiz oynanır</b>Metroda, uçakta, köyde. İlerlemen telefonunda saklanır.</li>
   </ul>
 </div></section>
 
 <section class="lila"><div class="in">
   <img src="img/lila.webp" width="610" height="508" alt="Lila, turkuaz fularlı pembe bir aksolotl" loading="lazy">
-  <div><h2>Lila da gölete atlıyor</h2><p>İlk 7 bölümü bitirince aksolotl Lila açılır. Kazandığın altın ve elmaslarla şapka, iz ve gölet teması alırsın. Gerçek para harcamazsın.</p></div>
+  <div><h2>Lila da gölete atlıyor</h2><p>İlk 7 bölümü bitirince aksolotl Lila açılır. Kazandığın altın ve elmaslarla şapka, iz ve gölet teması alırsın. Para harcamadan oynanır. iPhone sürümünde isteğe bağlı tek bir satın alma vardır: Ay Işığı Paketi.</p></div>
 </div></section>
 
 <section class="maps" aria-label="Haritalar"><ul>
@@ -155,6 +155,7 @@ footer a{min-height:44px;display:inline-grid;place-items:center}
   <li class="m3"><div class="in"><img src="img/orman.webp" alt="" loading="lazy"><h3>Ateşböceği Ormanı</h3><p>Gizli kütüğü görmek için önce ateşböceğini yak.</p></div></li>
   <li class="m4"><div class="in"><img src="img/buz.webp" alt="" loading="lazy"><h3>Buzul Gölü</h3><p>Buzda durmak yok, Piko kayar.</p></div></li>
   <li class="m5"><div class="in"><img src="img/yildiz.webp" alt="" loading="lazy"><h3>Yıldız Lagünü</h3><p>Portallar seni karşıya taşır, ama yalnızca bir kez.</p></div></li>
+  <li class="m6"><div class="in"><img src="img/akcaagac.webp" alt="" loading="lazy"><h3>Akçaağaç Gölü</h3><p>Çapraz yapraklarda çapraz zıplarsın.</p></div></li>
 </ul></section>
 
 <section class="android" id="android"><div class="in">
@@ -198,7 +199,7 @@ function hop(p){
   }
   at.gone=true;at.el.classList.add('gone');at.el.tabIndex=-1;
   at=p;place();frog.classList.remove('hop');void frog.offsetWidth;frog.classList.add('hop');
-  if(p.t==='F'){over=true;say.textContent='Geçtin! Oyunda 36 bölüm var.';again.textContent='Yeniden oyna';again.hidden=false;document.body.classList.add('won');mark();return}
+  if(p.t==='F'){over=true;say.textContent='Geçtin! Oyunda 50 bölüm var.';again.textContent='Yeniden oyna';again.hidden=false;document.body.classList.add('won');mark();return}
   left--;
   const m=mark();
   if(!m.length){over=true;say.textContent='Yolun kapandı.';again.textContent='Baştan dene';again.hidden=false}
