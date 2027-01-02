@@ -8,9 +8,7 @@
 <meta name="description" content="Bastığın yaprak batar. Piko'yu pembe çiçeğe ulaştır. 50 bölüm, 6 harita, zorunlu reklam yok, çevrimdışı oynanır.">
 <meta name="apple-itunes-app" content="app-id=6849640653">
 <meta name="theme-color" content="#008ca4">
-<link rel="canonical" href="https://yakupekinci.github.io/piko/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://yakupekinci.github.io/piko/">
 <meta property="og:title" content="Piko: Gölet Bulmacası">
 <meta property="og:description" content="Bastığın yaprak batar. Piko'yu çiçeğe ulaştırabilir misin?">
 <meta property="og:image" content="https://yakupekinci.github.io/piko/img/kapak.jpg">
@@ -38,7 +36,7 @@ a{color:inherit;text-underline-offset:.2em}
 h1{font-size:clamp(1.55rem,6.6vw,2rem);font-weight:600;line-height:1.12;max-width:15ch;text-wrap:balance}
 .intro p{font-size:1.0625rem;max-width:32ch;text-wrap:balance}
 
-.game{width:min(100%,350px,46svh)}
+.game{width:min(100%,350px,37svh)}
 .board{position:relative;display:grid;grid-template-columns:repeat(3,1fr);aspect-ratio:1/.96}
 .pad{appearance:none;position:relative;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer;border-radius:50%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .pad img{width:80%;height:auto;transition:transform .4s ease-in,opacity .4s ease-in}
@@ -56,14 +54,17 @@ h1{font-size:clamp(1.55rem,6.6vw,2rem);font-weight:600;line-height:1.12;max-widt
 .say{min-height:3.2em;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:center;text-align:center;font-weight:500;line-height:1.35}
 .again{appearance:none;border:0;background:var(--ink);color:#fff;font:600 1rem/1 Fredoka,sans-serif;padding:0 18px;min-height:44px;border-radius:22px;cursor:pointer}
 
-.get{display:grid;gap:12px;justify-items:center;width:min(100%,350px)}
+.get{display:grid;gap:14px;justify-items:center;width:min(100%,350px)}
 .btn{display:grid;place-items:center;width:100%;min-height:58px;padding:8px 20px;border-radius:30px;background:var(--sun);color:var(--ink);box-shadow:0 5px 0 var(--sun-edge);font-weight:600;font-size:1.25rem;line-height:1.15;text-align:center;text-decoration:none}
+.pond .btn{min-height:54px;font-size:1.15rem}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sun-edge)}
 .alt{font-weight:500;padding:8px;min-height:44px;display:inline-grid;place-items:center}
 .won .get .btn{animation:bump .5s 2}
 @keyframes bump{50%{transform:scale(1.05)}}
-[data-os=android] .ios,[data-os=ios] .droid{display:none}
+.btn small{display:block;font-size:.8rem;font-weight:500;opacity:.75}
 .droid.btn{background:var(--cream);box-shadow:0 5px 0 #a98f4a}
+[data-os=android] .droid{order:-1}
+[data-os=android] .ios,[data-os=ios] .droid{background:var(--ink);color:#fff;box-shadow:0 5px 0 #062630}
 .qr{display:none}
 
 main section{padding:clamp(44px,8vw,84px) 20px}
@@ -77,22 +78,26 @@ h2{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:600;line-height:1.1;text-wrap:
 .lila .in{display:grid;gap:24px;align-items:center}
 .lila img{width:min(72%,380px);height:auto;margin-inline:auto}
 .lila p{margin-top:14px;max-width:46ch;font-size:1.125rem}
-main .maps{padding:0}
-.maps li{padding:22px 20px}
-.maps .in{display:grid;grid-template-columns:76px 1fr;gap:2px 18px;align-items:center}.maps img{width:76px;height:auto;grid-row:1/3}.maps h3{align-self:end}.maps p{align-self:start}
-.maps h3{font-size:1.5rem;font-weight:600;line-height:1.2}
-.m1{background:#3f7d10}.m2{background:#a8432f}.m3{background:#14633f}.m4{background:#1f6fa8}.m5{background:#3b2a86}.m6{background:#8f3a12}
-.android{scroll-margin-top:0;background:var(--ink)}
-.android ol{counter-reset:s;margin:24px 0 28px;display:grid;gap:16px}
+.maps{background:#0a6f86;text-align:center}
+.maps ul{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px 10px}
+.maps li{font-weight:500;line-height:1.25}
+.maps img{width:min(100%,104px);height:auto;margin:0 auto 6px}
+.android{background:var(--ink)}
+.android .in{max-width:560px}
+.lead{margin-top:10px}
+.inapp{display:none;margin-top:16px;padding:12px 16px;border-radius:14px;background:var(--cream);color:var(--ink)}
+[data-inapp] .inapp{display:block}
+.android ol{counter-reset:s;margin:24px 0;display:grid;gap:28px}
 .android li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
 .android li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--sun);color:var(--ink);font-weight:600;font-size:1.25rem}
-.android li span{padding-top:7px;max-width:50ch}
+.android li b{display:block;font-size:1.25rem;font-weight:600;padding-top:6px}
+.android li span{display:block;margin:4px 0 12px}
 .android .btn{max-width:350px}
 footer{background:var(--ink);padding:0 20px 34px}
 footer .in{border-top:1px solid #ffffff3d;padding-top:20px;display:flex;flex-wrap:wrap;gap:0 22px;align-items:center}
 footer a{min-height:44px;display:inline-grid;place-items:center}
 
-@media(max-height:620px) and (max-width:859px){.pond{gap:6px;padding-block:8px 14px}.logo{width:104px}h1{font-size:1.3rem;max-width:none}.intro{gap:4px}.intro p{font-size:1rem}.game{width:min(100%,41svh)}.say{min-height:44px}.btn{min-height:50px}}
+@media(max-height:620px) and (max-width:859px){.pond{gap:6px;padding-block:8px 14px}.logo{width:104px}h1{font-size:1.3rem;max-width:none}.intro{gap:4px}.intro p{font-size:1rem}.game{width:min(100%,32svh)}.say{min-height:44px}.btn{min-height:50px}.btn small{display:none}}
 @media(min-width:860px){
  .pond{grid-template-columns:minmax(0,430px) minmax(0,470px);grid-template-areas:"i g" "c g";justify-content:center;column-gap:clamp(40px,7vw,110px);row-gap:26px;align-content:center;padding:40px}
  .intro{grid-area:i;align-self:end;justify-self:start;justify-items:start;text-align:left;gap:14px}
@@ -103,13 +108,13 @@ footer a{min-height:44px;display:inline-grid;place-items:center}
  [data-os=other] .qr{display:flex;gap:16px;align-items:center;margin-top:6px}
  .qr img{width:104px;height:104px;border-radius:10px}
  .facts ul{grid-template-columns:repeat(3,1fr)}
- .maps .in{grid-template-columns:104px 270px 1fr;column-gap:28px}.maps img{width:104px;grid-row:auto}.maps h3,.maps p{align-self:center}
+ .maps ul{grid-template-columns:repeat(6,1fr)}
  .lila .in{grid-template-columns:380px 1fr;gap:64px;text-align:left}
 }
 @media(prefers-reduced-motion:reduce){*,::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <script>
-{const u=navigator.userAgent;document.documentElement.dataset.os=/android/i.test(u)?'android':/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'ios':'other'}
+{const u=navigator.userAgent;if(/Instagram|FBAN|FBAV|musical_ly|BytedanceWebview|TikTok/i.test(u))document.documentElement.dataset.inapp=1;document.documentElement.dataset.os=/android/i.test(u)?'android':/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'ios':'other'}
 </script>
 </head>
 <body>
@@ -129,11 +134,22 @@ footer a{min-height:44px;display:inline-grid;place-items:center}
     <div class="say"><span id="say" role="status">Parlayan yaprağa dokun.</span><button class="again" id="again" hidden>Baştan dene</button></div>
   </div>
   <div class="get" id="indir">
-    <a class="btn ios" href="https://apps.apple.com/app/id6849640653">App Store'dan ücretsiz indir</a>
-    <a class="btn droid" href="#android">Android testine katıl</a>
+    <a class="btn ios" href="https://apps.apple.com/app/id6849640653"><small>iPhone</small>App Store'dan ücretsiz indir</a>
+    <a class="btn droid" href="#android"><small>Android</small>2 adımda teste katıl</a>
     <div class="qr"><img src="img/qr.svg" alt="Bu sayfayı telefonda açan karekod"><span>Telefonunun kamerasıyla okut, oyunu oradan indir.</span></div>
   </div>
 </div>
+
+<section class="android" id="android"><div class="in">
+  <h2>Android'de ilk oynayanlardan ol</h2>
+  <p class="lead">Piko, Google Play'de şimdilik kapalı testte. İki adımda katılırsın.</p>
+  <p class="inapp">Instagram ya da TikTok içinden açtıysan önce sağ üstteki menüden <b>“Tarayıcıda aç”</b>ı seç.</p>
+  <ol>
+    <li><div><b>Test grubuna katıl</b><span>Play Store'da kullandığın Google hesabıyla gir.</span><a class="btn" href="https://groups.google.com/g/piko_tester">Google grubuna katıl</a></div></li>
+    <li><div><b>Testçi ol</b><span>Açılan sayfada “Become a tester” (Testçi ol) düğmesine bas, sonra oyunu indir.</span><a class="btn" href="https://play.google.com/apps/testing/com.arxesstudios.piko">Become a tester</a></div></li>
+  </ol>
+  <p>Oyunu en az 14 gün silmeden testte kalırsan herkese açılmasına yardım etmiş olursun. Takılırsan <a href="https://ig.me/m/arxes.studios">Instagram'dan yaz</a>.</p>
+</div></section>
 
 <section class="facts"><div class="in">
   <h2>Sakin bir gölet, kafa yoran bulmacalar</h2>
@@ -149,27 +165,21 @@ footer a{min-height:44px;display:inline-grid;place-items:center}
   <div><h2>Lila da gölete atlıyor</h2><p>İlk 7 bölümü bitirince aksolotl Lila açılır. Kazandığın altın ve elmaslarla şapka, iz ve gölet teması alırsın. Para harcamadan oynanır. iPhone sürümünde isteğe bağlı tek bir satın alma vardır: Ay Işığı Paketi.</p></div>
 </div></section>
 
-<section class="maps" aria-label="Haritalar"><ul>
-  <li class="m1"><div class="in"><img src="img/pad.webp" alt="" loading="lazy"><h3>Nilüfer Gölü</h3><p>Zıplamayı burada öğrenirsin. Bastığın yaprak batar.</p></div></li>
-  <li class="m2"><div class="in"><img src="img/mercan.webp" alt="" loading="lazy"><h3>Mercan Koyu</h3><p>Akıntı okunun üstündeysen yalnızca gösterdiği yöne zıplarsın.</p></div></li>
-  <li class="m3"><div class="in"><img src="img/orman.webp" alt="" loading="lazy"><h3>Ateşböceği Ormanı</h3><p>Gizli kütüğü görmek için önce ateşböceğini yak.</p></div></li>
-  <li class="m4"><div class="in"><img src="img/buz.webp" alt="" loading="lazy"><h3>Buzul Gölü</h3><p>Buzda durmak yok, Piko kayar.</p></div></li>
-  <li class="m5"><div class="in"><img src="img/yildiz.webp" alt="" loading="lazy"><h3>Yıldız Lagünü</h3><p>Portallar seni karşıya taşır, ama yalnızca bir kez.</p></div></li>
-  <li class="m6"><div class="in"><img src="img/akcaagac.webp" alt="" loading="lazy"><h3>Akçaağaç Gölü</h3><p>Çapraz yapraklarda çapraz zıplarsın.</p></div></li>
-</ul></section>
-
-<section class="android" id="android"><div class="in">
-  <h2>Android'de ilk oynayanlardan ol</h2>
-  <ol>
-    <li><span>Instagram'dan bize “PİKO” yaz.</span></li>
-    <li><span>Google Play'de kullandığın e-posta adresini gönder. Seni teste ekleyip bağlantıyı yollayalım.</span></li>
-    <li><span>Oyunu kur ve en az 14 gün testte kal. Google, oyunu herkese açmamız için bunu istiyor.</span></li>
-  </ol>
-  <a class="btn" href="https://ig.me/m/arxes.studios">Instagram'dan yaz</a>
+<section class="maps"><div class="in">
+  <h2>6 harita, her birinde yeni bir kural</h2>
+  <ul>
+    <li><img src="img/pad.webp" alt="" loading="lazy">Nilüfer Gölü</li>
+    <li><img src="img/mercan.webp" alt="" loading="lazy">Mercan Koyu</li>
+    <li><img src="img/orman.webp" alt="" loading="lazy">Ateşböceği Ormanı</li>
+    <li><img src="img/buz.webp" alt="" loading="lazy">Buzul Gölü</li>
+    <li><img src="img/yildiz.webp" alt="" loading="lazy">Yıldız Lagünü</li>
+    <li><img src="img/akcaagac.webp" alt="" loading="lazy">Akçaağaç Gölü</li>
+  </ul>
 </div></section>
+
 </main>
 <footer><div class="in">
-  <span>© 2026 Arxes Studios</span>
+  <span>© 2027 Arxes Studios</span>
   <a href="privacy.html">Gizlilik politikası</a>
   <a href="https://www.instagram.com/arxes.studios/">Instagram</a>
   <a href="https://www.youtube.com/@arxesstudios">YouTube</a>
