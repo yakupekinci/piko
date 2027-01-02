@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Piko: Gölet Bulmacası</title>
-<meta name="claude:search" content="Piko: Gölet Bulmacası oyununun Türkçe indirme sayfası. Ziyaretçi sayfadaki küçük göleti oynar, App Store'dan oyunu indirir ya da Android testine katılır.">
+<meta name="claude:search" content="Piko: Gölet Bulmacası oyununun Türkçe indirme sayfası. iPhone için App Store, Android için kapalı test bağlantıları.">
 <meta name="description" content="Bastığın yaprak batar. Piko'yu pembe çiçeğe ulaştır. 50 bölüm, 6 harita, zorunlu reklam yok, çevrimdışı oynanır.">
 <meta name="apple-itunes-app" content="app-id=6849640653">
-<meta name="theme-color" content="#008ca4">
+<meta name="theme-color" content="#7fd4ff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Piko: Gölet Bulmacası">
 <meta property="og:description" content="Bastığın yaprak batar. Piko'yu çiçeğe ulaştırabilir misin?">
@@ -15,249 +15,103 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/frog.webp" type="image/webp">
 <link rel="preload" href="font/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/gol.webp" as="image">
 <style>
 @font-face{font-family:Fredoka;src:url(font/fredoka-latin-ext.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
 @font-face{font-family:Fredoka;src:url(font/fredoka-latin.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02DC,U+2000-206F,U+2122}
-:root{--ink:#0b3c48;--cream:#fff3cf;--sun:#ffcb45;--sun-edge:#b9620c;--water:#00a2b1;--deep:#00658a}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--deep);color:#fff;font:400 1.0625rem/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p,ol,ul{margin:0;padding:0}
-ol,ul{list-style:none}
-img{display:block}
+body{background:#04677c;color:#fff;font:500 1.0625rem/1.4 Fredoka,system-ui,sans-serif}
+img{display:block;max-width:100%}
+ul{list-style:none}
 a{color:inherit;text-underline-offset:.2em}
-:focus-visible{outline:3px solid var(--cream);outline-offset:4px}
-
-.pond{position:relative;isolation:isolate;min-height:100svh;display:grid;align-content:center;justify-items:center;gap:clamp(8px,1.6svh,18px);padding:14px 18px 22px;background:linear-gradient(#0091a9,var(--water) 45%,#0083a0)}
-.leaf{position:absolute;z-index:-1;width:clamp(150px,44vw,440px);height:auto;pointer-events:none}
-.tl{top:0;left:0}.tr{top:0;right:0;width:clamp(106px,31vw,320px)}.bl{bottom:0;left:0;width:clamp(112px,31vw,340px)}.br{bottom:0;right:0;width:clamp(106px,30vw,320px)}
-.intro{display:grid;justify-items:center;gap:8px;text-align:center}
-.logo{width:clamp(130px,21svh,250px);height:auto}
-h1{font-size:clamp(1.55rem,6.6vw,2rem);font-weight:600;line-height:1.12;max-width:15ch;text-wrap:balance}
-.intro p{font-size:1.0625rem;max-width:32ch;text-wrap:balance}
-
-.game{width:min(100%,350px,37svh)}
-.board{position:relative;display:grid;grid-template-columns:repeat(3,1fr);aspect-ratio:1/.96}
-.pad{appearance:none;position:relative;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer;border-radius:50%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.pad img{width:80%;height:auto;transition:transform .4s ease-in,opacity .4s ease-in}
-.pad::before{content:"";position:absolute;inset:4% 1%;border-radius:50%;border:3px solid transparent;transition:border-color .2s}
-.pad.open::before{border-color:#fdfbd0;box-shadow:0 0 14px #fdfbd0aa}
-.pad.gone{pointer-events:none}
-.pad.gone img{transform:scale(.7) translateY(12%);opacity:0}
-.gap{visibility:hidden}
-.pad.no img{animation:no .3s}
-@keyframes no{25%{transform:translateX(-5%)}75%{transform:translateX(5%)}}
-.frog{position:absolute;left:0;top:0;width:33.333%;height:33.333%;pointer-events:none;transition:transform .38s cubic-bezier(.45,.05,.4,1)}
-.frog img{position:absolute;left:17%;bottom:36%;width:66%;height:auto}
-.frog.hop img{animation:hop .38s}
-@keyframes hop{45%{transform:translateY(-34%) scale(1.12)}85%{transform:scaleY(.92)}}
-.say{min-height:3.2em;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:center;text-align:center;font-weight:500;line-height:1.35}
-.again{appearance:none;border:0;background:var(--ink);color:#fff;font:600 1rem/1 Fredoka,sans-serif;padding:0 18px;min-height:44px;border-radius:22px;cursor:pointer}
-
-.get{display:grid;gap:14px;justify-items:center;width:min(100%,350px)}
-.btn{display:grid;place-items:center;width:100%;min-height:58px;padding:8px 20px;border-radius:30px;background:var(--sun);color:var(--ink);box-shadow:0 5px 0 var(--sun-edge);font-weight:600;font-size:1.25rem;line-height:1.15;text-align:center;text-decoration:none}
-.pond .btn{min-height:54px;font-size:1.15rem}
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sun-edge)}
-.alt{font-weight:500;padding:8px;min-height:44px;display:inline-grid;place-items:center}
-.won .get .btn{animation:bump .5s 2}
-@keyframes bump{50%{transform:scale(1.05)}}
-.btn small{display:block;font-size:.8rem;font-weight:500;opacity:.75}
-.droid.btn{background:var(--cream);box-shadow:0 5px 0 #a98f4a}
-[data-os=android] .droid{order:-1}
-[data-os=android] .ios,[data-os=ios] .droid{background:var(--ink);color:#fff;box-shadow:0 5px 0 #062630}
-.qr{display:none}
-
-main section{padding:clamp(44px,8vw,84px) 20px}
-.in{width:min(100%,980px);margin-inline:auto}
-h2{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:600;line-height:1.1;text-wrap:balance}
-.facts{background:var(--cream);color:var(--ink)}
-.facts ul{margin-top:26px;display:grid;gap:20px}
-.facts li{font-size:1.0625rem;max-width:36ch}
-.facts b{display:block;font-size:1.375rem;font-weight:600;line-height:1.25}
-.lila{background:#ffc9df;color:#5b1840}
-.lila .in{display:grid;gap:24px;align-items:center}
-.lila img{width:min(72%,380px);height:auto;margin-inline:auto}
-.lila p{margin-top:14px;max-width:46ch;font-size:1.125rem}
-.maps{background:#0a6f86;text-align:center}
-.maps ul{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px 10px}
-.maps li{font-weight:500;line-height:1.25}
-.maps img{width:min(100%,104px);height:auto;margin:0 auto 6px}
-.shots{background:linear-gradient(#0083a0,#04566f);text-align:center;padding-inline:0!important}
-.shots h2{padding:0 20px}
-.shots ul{margin-top:24px;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(20px,calc(50% - 125px)) 8px;scrollbar-width:none}
-.shots li{flex:0 0 min(68vw,250px);scroll-snap-align:center}
-.shots img{width:100%;height:auto;border-radius:26px;border:4px solid var(--cream);box-shadow:0 10px 26px #0006}
-.shots b{display:block;margin-top:12px;font-weight:600;font-size:1.2rem}
-.bar{position:fixed;z-index:5;left:0;right:0;bottom:0;padding:10px 16px calc(14px + env(safe-area-inset-bottom));background:#0b3c48f2;display:flex;justify-content:center;transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
-.bar.on{transform:none;visibility:visible}
-.bar .btn{max-width:420px;min-height:52px}
-[data-os=android] .bar .ios,[data-os=ios] .bar .droid,[data-os=other] .bar .droid{display:none}
-footer{padding-bottom:110px!important}
-.android{background:var(--ink)}
-.android .in{max-width:560px}
-.lead{margin-top:10px}
-.inapp{display:none;margin-top:16px;padding:12px 16px;border-radius:14px;background:var(--cream);color:var(--ink)}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.hero{height:100svh;min-height:520px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 20px calc(22px + env(safe-area-inset-bottom));text-align:center;background:url(img/gol.webp) center top/cover}
+.logo{width:auto;height:clamp(96px,19svh,210px)}
+h1{font-size:clamp(1.5rem,7vw,2.3rem);font-weight:700;line-height:1.1;color:#06435a;text-shadow:0 0 8px #fff,0 0 8px #fff,0 0 16px #fff}
+.piko{flex:1 1 0;min-height:60px;width:100%;position:relative}
+.piko img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 14px #013a4c80);animation:zipla 2.4s ease-in-out infinite}
+@keyframes zipla{50%{transform:translateY(-3%)}}
+.get{display:grid;justify-items:stretch;gap:14px;width:min(100%,380px)}
+.btn{display:flex;align-items:center;gap:12px;min-height:68px;padding:8px 20px;border-radius:22px;border:3px solid #fff;color:#fff;text-align:center;text-decoration:none;font-size:1.4rem;font-weight:700;line-height:1.1;text-shadow:0 2px 3px #0005;box-shadow:0 6px 0 var(--k),0 14px 24px #012f3f80}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--k)}
+.btn svg{width:34px;height:34px;fill:#fff;flex:none}
+.btn span{flex:1}
+.btn small{display:block;font-size:.85rem;font-weight:500}
+.btn::after{content:"›";font-size:2.2rem;line-height:1}
+.btn b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--k);text-shadow:none;flex:none}
+.apple{background:linear-gradient(#ff9a1f,#ff5a1f);--k:#b52f00}
+.grup{background:linear-gradient(#ff5fa2,#ee1f69);--k:#a30d46}
+.test{background:linear-gradient(#45cc22,#119a18);--k:#0a6410}
+.swap,.inapp{justify-self:center;border-radius:14px;padding:6px 16px;font-size:.95rem}
+.swap{border:0;background:#04384ad9;color:#fff;font:600 1rem Fredoka,sans-serif;min-height:40px;text-decoration:underline;cursor:pointer}
+.inapp{display:none;background:#fff;color:#06435a;text-align:center}
 [data-inapp] .inapp{display:block}
-.android ol{counter-reset:s;margin:24px 0;display:grid;gap:28px}
-.android li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
-.android li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--sun);color:var(--ink);font-weight:600;font-size:1.25rem}
-.android li b{display:block;font-size:1.25rem;font-weight:600;padding-top:6px}
-.android li span{display:block;margin:4px 0 12px}
-.android .btn{max-width:350px}
-footer{background:var(--ink);padding:0 20px 34px}
-footer .in{border-top:1px solid #ffffff3d;padding-top:20px;display:flex;flex-wrap:wrap;gap:0 22px;align-items:center}
-footer a{min-height:44px;display:inline-grid;place-items:center}
-
-@media(max-height:620px) and (max-width:859px){.pond{gap:6px;padding-block:8px 14px}.logo{width:104px}h1{font-size:1.3rem;max-width:none}.intro{gap:4px}.intro p{font-size:1rem}.game{width:min(100%,32svh)}.say{min-height:44px}.btn{min-height:50px}.btn small{display:none}}
-@media(min-width:860px){
- .pond{grid-template-columns:minmax(0,430px) minmax(0,470px);grid-template-areas:"i g" "c g";justify-content:center;column-gap:clamp(40px,7vw,110px);row-gap:26px;align-content:center;padding:40px}
- .intro{grid-area:i;align-self:end;justify-self:start;justify-items:start;text-align:left;gap:14px}
- .logo{width:270px}
- h1{font-size:2.75rem}.intro p{font-size:1.25rem}
- .game{grid-area:g;align-self:center;width:min(100%,470px,66svh)}
- .get{grid-area:c;align-self:start;justify-self:start}
- [data-os=other] .qr{display:flex;gap:16px;align-items:center;margin-top:6px}
- .qr img{width:104px;height:104px;border-radius:10px}
- .facts ul{grid-template-columns:repeat(3,1fr)}
- .maps ul{grid-template-columns:repeat(6,1fr)}
- .lila .in{grid-template-columns:380px 1fr;gap:64px;text-align:left}
-}
-@media(prefers-reduced-motion:reduce){*,::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.ios,.droid{display:grid;gap:14px}
+[data-os=ios] .droid,[data-os=android] .ios,[data-os=other] .swap{display:none}
+.qr{display:none}
+.more{padding:36px 0 28px;text-align:center;background:linear-gradient(#0795a8,#04677c)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 16px}
+.chips li{background:#fff;color:#06435a;font-weight:600;border-radius:30px;padding:8px 16px}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 20px 14px;scrollbar-width:none}
+.shots li{flex:0 0 min(44vw,210px);scroll-snap-align:center}
+.shots li:first-child{margin-left:auto}.shots li:last-child{margin-right:auto}
+.shots img{width:100%;height:auto;border-radius:20px;border:3px solid #fff;box-shadow:0 8px 20px #0005}
+.up{display:inline-flex;margin-top:14px}
+.up::after{content:none}
+.help{padding:24px 20px 0;font-size:.95rem;max-width:42ch;margin:auto}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;padding:10px 20px 30px;font-size:.9rem}
+footer>*{min-height:44px;display:inline-grid;place-items:center}
+@media(max-height:640px){.logo{height:88px}h1{font-size:1.3rem}.btn{min-height:56px;font-size:1.2rem}.hero,.get,.droid{gap:9px}.btn svg{width:28px;height:28px}}
+@media(min-width:760px){.hero{background-position:center 30%}[data-os=other] .qr{display:flex;gap:14px;align-items:center;justify-content:center;background:#04384ad9;border-radius:16px;padding:10px 16px}.qr img{width:80px;border-radius:8px}[data-os=other] .inapp{display:none}}
+@media(min-width:760px) and (min-height:600px){[data-os=other] .hero{min-height:860px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script>
-{const u=navigator.userAgent;if(/Instagram|FBAN|FBAV|musical_ly|BytedanceWebview|TikTok/i.test(u))document.documentElement.dataset.inapp=1;document.documentElement.dataset.os=/android/i.test(u)?'android':/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'ios':'other'}
+{const u=navigator.userAgent,d=document.documentElement.dataset;d.os=/android/i.test(u)?'android':/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'ios':'other';if(/Instagram|FBAN|FBAV|musical_ly|BytedanceWebview|TikTok/i.test(u))d.inapp=1}
 </script>
 </head>
 <body>
 <main>
-<div class="pond" id="oyna">
-  <img class="leaf tl" src="img/tl.webp" width="480" height="360" alt="">
-  <img class="leaf tr" src="img/tr.webp" width="340" height="350" alt="">
-  <img class="leaf bl" src="img/bl.webp" width="370" height="400" alt="">
-  <img class="leaf br" src="img/br.webp" width="330" height="370" alt="">
-  <div class="intro">
-    <img class="logo" src="img/logo.webp" width="520" height="345" alt="Piko">
-    <h1>Piko'yu çiçeğe ulaştırabilir misin?</h1>
-    <p>Bastığın yaprak batar. Hepsine bir kez bas, çiçeği sona bırak.</p>
-  </div>
-  <div class="game">
-    <div class="board" id="board" role="group" aria-label="Oynanabilir küçük gölet"></div>
-    <div class="say"><span id="say" role="status">Parlayan yaprağa dokun.</span><button class="again" id="again" hidden>Baştan dene</button></div>
-  </div>
+<div class="hero">
+  <img class="logo" src="img/logo.webp" width="520" height="345" alt="Piko: Gölet Bulmacası">
+  <h1>Zıpla, düşün,<br>çiçeğe ulaş!</h1>
+  <div class="piko"><img src="img/piko-zipla.webp" alt=""></div>
   <div class="get" id="indir">
-    <a class="btn ios" href="https://apps.apple.com/app/id6849640653"><small>iPhone</small>App Store'dan ücretsiz indir</a>
-    <a class="btn droid" href="#android"><small>Android</small>2 adımda teste katıl</a>
-    <div class="qr"><img src="img/qr.svg" alt="Bu sayfayı telefonda açan karekod"><span>Telefonunun kamerasıyla okut, oyunu oradan indir.</span></div>
+    <div class="ios">
+      <a class="btn apple" href="https://apps.apple.com/app/id6849640653"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.7c0-2.4 2-3.6 2.1-3.7-1.100-1.700-2.900-1.900-3.500-1.900-1.500-.2-2.900.9-3.600.9-.8 0-1.900-.9-3.100-.8-1.600 0-3.100.9-3.900 2.400-1.700 2.900-.4 7.200 1.200 9.500.8 1.200 1.700 2.400 3 2.400 1.200-.1 1.600-.8 3.100-.8s1.800.8 3.100.8 2.100-1.200 2.900-2.300c.9-1.300 1.300-2.600 1.300-2.700-.1 0-2.600-1-2.600-3.800zM14 5.6c.7-.8 1.100-1.900 1-3.100-1 0-2.200.7-2.900 1.5-.6.7-1.200 1.900-1 3 1.100.1 2.200-.6 2.900-1.4z"/></svg><span><small>iPhone için ücretsiz</small>Hemen indir</span></a>
+    </div>
+    <div class="droid">
+      <p class="inapp">Önce sağ üst menüden <b>“Tarayıcıda aç”</b>ı seç.</p>
+      <a class="btn grup" href="https://groups.google.com/g/piko_tester"><b>1</b><span><small>Android · ücretsiz test</small>Gruba katıl</span></a>
+      <a class="btn test" href="https://play.google.com/apps/testing/com.arxesstudios.piko"><b>2</b><span><small>Sonra “Become a tester”</small>Testçi ol, indir</span></a>
+    </div>
+    <div class="qr"><img src="img/qr.svg" alt="Bu sayfayı telefonda açan karekod"><span>Telefonunla okut,<br>oradan indir.</span></div>
+    <button class="swap" id="swap" type="button"></button>
   </div>
 </div>
 
-<section class="shots" aria-label="Oyundan görüntüler">
-  <h2>Bir bölüm daha dersin</h2>
-  <ul tabindex="0">
-    <li><img src="img/ekran-play-w2.webp" width="420" height="909" alt="Oyundan ekran: Akıntıyı takip et" loading="lazy"><b>Akıntıyı takip et</b></li>
-    <li><img src="img/ekran-win-5.webp" width="420" height="909" alt="Oyundan ekran: Üç yıldızı topla" loading="lazy"><b>Üç yıldızı topla</b></li>
-    <li><img src="img/ekran-play-w4.webp" width="420" height="909" alt="Oyundan ekran: Buzda kay" loading="lazy"><b>Buzda kay</b></li>
-    <li><img src="img/ekran-play-w5.webp" width="420" height="909" alt="Oyundan ekran: Portaldan geç" loading="lazy"><b>Portaldan geç</b></li>
-    <li><img src="img/ekran-map-1.webp" width="420" height="909" alt="Oyundan ekran: 50 bölümü aş" loading="lazy"><b>50 bölümü aş</b></li>
-    <li><img src="img/ekran-closet-wizard.webp" width="420" height="909" alt="Oyundan ekran: Piko’yu giydir" loading="lazy"><b>Piko’yu giydir</b></li>
-    <li><img src="img/ekran-play-w6.webp" width="420" height="909" alt="Oyundan ekran: Çapraz zıpla" loading="lazy"><b>Çapraz zıpla</b></li>
+<div class="more">
+  <ul class="chips"><li>50 bölüm</li><li>6 harita</li><li>İnternetsiz oynanır</li><li>Zorunlu reklam yok</li></ul>
+  <ul class="shots" tabindex="0" aria-label="Oyundan görüntüler">
+    <li><img src="img/ekran-play-w2.webp" width="420" height="909" alt="Oyundan ekran: Mercan Koyu" loading="lazy"></li>
+    <li><img src="img/ekran-win-5.webp" width="420" height="909" alt="Oyundan ekran: Üç yıldız" loading="lazy"></li>
+    <li><img src="img/ekran-play-w4.webp" width="420" height="909" alt="Oyundan ekran: Buzul Gölü" loading="lazy"></li>
+    <li><img src="img/ekran-map-1.webp" width="420" height="909" alt="Oyundan ekran: Bölüm haritası" loading="lazy"></li>
+    <li><img src="img/ekran-play-w5.webp" width="420" height="909" alt="Oyundan ekran: Yıldız Lagünü" loading="lazy"></li>
+    <li><img src="img/ekran-closet-wizard.webp" width="420" height="909" alt="Oyundan ekran: Gardırop" loading="lazy"></li>
+    <li><img src="img/ekran-play-w6.webp" width="420" height="909" alt="Oyundan ekran: Akçaağaç Gölü" loading="lazy"></li>
   </ul>
-</section>
-
-<section class="android" id="android"><div class="in">
-  <h2>Android'de ilk oynayanlardan ol</h2>
-  <p class="lead">Piko, Google Play'de şimdilik kapalı testte. İki adımda katılırsın.</p>
-  <p class="inapp">Instagram ya da TikTok içinden açtıysan önce sağ üstteki menüden <b>“Tarayıcıda aç”</b>ı seç.</p>
-  <ol>
-    <li><div><b>Test grubuna katıl</b><span>Play Store'da kullandığın Google hesabıyla gir.</span><a class="btn" href="https://groups.google.com/g/piko_tester">Google grubuna katıl</a></div></li>
-    <li><div><b>Testçi ol</b><span>Açılan sayfada “Become a tester” (Testçi ol) düğmesine bas, sonra oyunu indir.</span><a class="btn" href="https://play.google.com/apps/testing/com.arxesstudios.piko">Become a tester</a></div></li>
-  </ol>
-  <p>Oyunu en az 14 gün silmeden testte kalırsan herkese açılmasına yardım etmiş olursun. Takılırsan <a href="https://ig.me/m/arxes.studios">Instagram'dan yaz</a>.</p>
-</div></section>
-
-<section class="facts"><div class="in">
-  <h2>Sakin bir gölet, kafa yoran bulmacalar</h2>
-  <ul>
-    <li><b>50 bölüm, 6 harita</b>Bir de her gün değişen günün göleti var.</li>
-    <li><b>Zorunlu reklam yok</b>Hesap açman da gerekmez. iPhone sürümünde istersen ödüllü reklam izlersin; reklam verileri gizlilik politikasında anlatılır.</li>
-    <li><b>İnternetsiz oynanır</b>Metroda, uçakta, köyde. İlerlemen telefonunda saklanır.</li>
-  </ul>
-</div></section>
-
-<section class="lila"><div class="in">
-  <img src="img/lila.webp" width="610" height="508" alt="Lila, turkuaz fularlı pembe bir aksolotl" loading="lazy">
-  <div><h2>Lila da gölete atlıyor</h2><p>İlk 7 bölümü bitirince aksolotl Lila açılır. Kazandığın altın ve elmaslarla şapka, iz ve gölet teması alırsın. Para harcamadan oynanır. iPhone sürümünde isteğe bağlı tek bir satın alma vardır: Ay Işığı Paketi.</p></div>
-</div></section>
-
-<section class="maps"><div class="in">
-  <h2>6 harita, her birinde yeni bir kural</h2>
-  <ul>
-    <li><img src="img/pad.webp" alt="" loading="lazy">Nilüfer Gölü</li>
-    <li><img src="img/mercan.webp" alt="" loading="lazy">Mercan Koyu</li>
-    <li><img src="img/orman.webp" alt="" loading="lazy">Ateşböceği Ormanı</li>
-    <li><img src="img/buz.webp" alt="" loading="lazy">Buzul Gölü</li>
-    <li><img src="img/yildiz.webp" alt="" loading="lazy">Yıldız Lagünü</li>
-    <li><img src="img/akcaagac.webp" alt="" loading="lazy">Akçaağaç Gölü</li>
-  </ul>
-</div></section>
-
-</main>
-<div class="bar" id="bar">
-  <a class="btn ios" href="https://apps.apple.com/app/id6849640653">Piko'yu ücretsiz indir</a>
-  <a class="btn droid" href="#android">Piko'yu oyna: teste katıl</a>
+  <a class="btn apple up" href="#indir">Piko'yu indir</a>
+  <p class="help">Android'de oyun Google Play'de kapalı testte. Play Store'da kullandığın hesapla katıl ve oyunu 14 gün silme. Takılırsan <a href="https://ig.me/m/arxes.studios">bize yaz</a>.</p>
 </div>
-<footer><div class="in">
-  <span>© 2027 Arxes Studios</span>
-  <a href="privacy.html">Gizlilik politikası</a>
-  <a href="mailto:arxes.studios@gmail.com">arxes.studios@gmail.com</a>
-</div></footer>
+</main>
+<footer><span>© 2027 Arxes Studios</span><a href="privacy.html">Gizlilik politikası</a><a href="mailto:arxes.studios@gmail.com">arxes.studios@gmail.com</a></footer>
 <script>
 {
-// F çiçek, P yaprak, S başlangıç, . boş su
-const MAP=['FPS','PP.','PPP'], $=i=>document.getElementById(i), board=$('board'), say=$('say'), again=$('again');
-let at,left,pads,frog,over;
-const cell=(x,y)=>pads.find(p=>p.x===x&&p.y===y&&!p.gone);
-// Her yönde kalan ilk yaprağa zıplanır; çiçek en sona kadar kapalıdır.
-const moves=()=>[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>{
-  for(let x=at.x+dx,y=at.y+dy;x>=0&&y>=0&&x<3&&y<3;x+=dx,y+=dy){const p=cell(x,y);if(p)return p}
-}).filter(p=>p&&(p.t!=='F'||left===0));
-const place=()=>frog.style.transform=`translate(${at.x*100}%,${at.y*100}%)`;
-function mark(){
-  const m=over?[]:moves();
-  pads.forEach(p=>{p.el.classList.toggle('open',m.includes(p));p.el.setAttribute('aria-disabled',!m.includes(p))});
-  return m;
-}
-function hop(p){
-  if(over||p===at)return;
-  if(!moves().includes(p)){
-    if(p.t==='F')say.textContent=`Çiçek sona kalsın. Önünde ${left} yaprak var.`;
-    p.el.classList.remove('no');void p.el.offsetWidth;p.el.classList.add('no');return;
-  }
-  at.gone=true;at.el.classList.add('gone');at.el.tabIndex=-1;
-  at=p;place();frog.classList.remove('hop');void frog.offsetWidth;frog.classList.add('hop');
-  if(p.t==='F'){over=true;say.textContent='Geçtin! Oyunda 50 bölüm var.';again.textContent='Yeniden oyna';again.hidden=false;document.body.classList.add('won');mark();return}
-  left--;
-  const m=mark();
-  if(!m.length){over=true;say.textContent='Yolun kapandı.';again.textContent='Baştan dene';again.hidden=false}
-  else say.textContent=left?`Çiçeğe ${left+1} zıplama kaldı.`:'Şimdi çiçeğe!';
-}
-function start(){
-  board.textContent='';pads=[];over=false;again.hidden=true;document.body.classList.remove('won');
-  say.textContent='Parlayan yaprağa dokun.';
-  MAP.forEach((r,y)=>[...r].forEach((t,x)=>{
-    const el=document.createElement(t==='.'?'span':'button');el.className=t==='.'?'gap':'pad';board.append(el);
-    if(t==='.')return;
-    const i=new Image();i.src='img/'+(t==='F'?'flower':(x+y)%2?'pad':'pad2')+'.webp';i.alt='';el.append(i);
-    el.type='button';el.setAttribute('aria-label',(t==='F'?'Çiçek':'Yaprak')+`, ${y+1}. sıra ${x+1}. sütun`);
-    const p={x,y,t,el};pads.push(p);el.onclick=()=>hop(p);
-  }));
-  at=pads.find(p=>p.t==='S');left=pads.length-2;
-  frog=document.createElement('div');frog.className='frog';frog.innerHTML='<img src="img/frog.webp" alt="">';board.append(frog);
-  place();mark();
-}
-again.onclick=start;start();
-// İlk ekrandaki düğmeler görünmezken alttaki indirme çubuğu çıkar.
-new IntersectionObserver(([e])=>$('bar').classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)).observe($('indir'));
+const d=document.documentElement.dataset,b=document.getElementById('swap');
+const yaz=()=>b.textContent=d.os==='ios'?'Android telefonun mu var?':'iPhone mu kullanıyorsun?';
+b.onclick=()=>{d.os=d.os==='ios'?'android':'ios';yaz()};yaz();
 }
 </script>
 </body>
