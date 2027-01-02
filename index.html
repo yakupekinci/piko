@@ -51,15 +51,19 @@ h1{font-size:clamp(1.5rem,7vw,2.3rem);font-weight:700;line-height:1.1;color:#064
 .ios,.droid{display:grid;gap:14px}
 [data-os=ios] .droid,[data-os=android] .ios,[data-os=other] .swap{display:none}
 .qr{display:none}
-.more{padding:36px 0 28px;text-align:center;background:linear-gradient(#0795a8,#04677c)}
+.more{padding:12px 0 28px;text-align:center;background:linear-gradient(#0795a8,#04677c)}
 .more h2{font-size:1.8rem;line-height:1.15;padding:0 20px}
 .soon{padding:8px 20px 0;max-width:38ch;margin:auto}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 16px}
 .chips li{background:#fff;color:#06435a;font-weight:600;border-radius:30px;padding:8px 16px}
-.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 20px 14px;scrollbar-width:none}
-.shots li{flex:0 0 min(62vw,260px);scroll-snap-align:center}
-.shots li:first-child{margin-left:auto}.shots li:last-child{margin-right:auto}
-.shots img{width:100%;height:auto;border-radius:20px;border:3px solid #fff;box-shadow:0 8px 20px #0005}
+.banner{display:block;width:min(100% - 24px,1000px);height:auto;margin:0 auto;border-radius:18px;box-shadow:0 10px 26px #0006}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px 11vw 16px;scrollbar-width:none}
+.shots li{flex:0 0 78vw;max-width:340px;scroll-snap-align:center}
+.shots img{width:100%;height:auto;border-radius:22px;box-shadow:0 10px 26px #0007}
+.old{font-size:.85rem;opacity:.8;padding:0 24px 22px;max-width:40ch;margin:auto}
+[data-os=android] .old{display:none}
+.chips{margin-top:24px}
+@media(min-width:900px){.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1040px;margin:auto;padding:24px 20px 16px;overflow:visible}}
 .up{display:inline-flex;margin-top:14px}
 .up::after{content:none}
 .help{padding:24px 20px 0;font-size:.95rem;max-width:42ch;margin:auto}
@@ -95,18 +99,19 @@ footer>*{min-height:44px;display:inline-grid;place-items:center}
 </div>
 
 <div class="more">
-  <h2>Yeni sürüm yolda</h2>
-  <p class="soon">Bu görüntüler hazırlanan yeni sürümden. Şu an mağazadaki oyunda 50 bölüm ve 6 harita var.</p>
-  <ul class="shots" tabindex="0" aria-label="Yeni sürümden görüntüler">
-    <li><img src="img/magaza-1.webp" width="535" height="955" alt="Zıpla, düşün, çiçeğe ulaş" loading="lazy"></li>
-    <li><img src="img/magaza-2.webp" width="534" height="955" alt="100 bölüm, 11 dünya" loading="lazy"></li>
-    <li><img src="img/magaza-3.webp" width="534" height="955" alt="Bu taş köz gibi" loading="lazy"></li>
-    <li><img src="img/magaza-4.webp" width="536" height="955" alt="Sandık kazan" loading="lazy"></li>
-    <li><img src="img/magaza-5.webp" width="535" height="955" alt="Piko ve arkadaşları" loading="lazy"></li>
-    <li><img src="img/magaza-6.webp" width="534" height="955" alt="Göletin sakinleriyle yarış" loading="lazy"></li>
-    <li><img src="img/magaza-7.webp" width="534" height="955" alt="Göletini canlandır" loading="lazy"></li>
-    <li><img src="img/magaza-8.webp" width="536" height="955" alt="Bir kenardan çık, karşıdan gir" loading="lazy"></li>
+  <img class="banner" src="img/afis-C.webp" width="1024" height="500" alt="Piko ve arkadaşları seni bekliyor" loading="lazy">
+  <ul class="shots" tabindex="0" aria-label="Oyundan kareler">
+    <li><img src="img/kare-hero.webp" width="720" height="1280" alt="Zıpla, düşün, çiçeğe ulaş" loading="lazy"></li>
+    <li><img src="img/kare-worlds.webp" width="720" height="1280" alt="100 bölüm, 11 dünya" loading="lazy"></li>
+    <li><img src="img/kare-volcano.webp" width="720" height="1280" alt="Bu taş köz gibi" loading="lazy"></li>
+    <li><img src="img/kare-chest.webp" width="720" height="1280" alt="Sandık kazan" loading="lazy"></li>
+    <li><img src="img/kare-friends.webp" width="720" height="1280" alt="Piko ve arkadaşları" loading="lazy"></li>
+    <li><img src="img/kare-race.webp" width="720" height="1280" alt="Göletin sakinleriyle yarış" loading="lazy"></li>
+    <li><img src="img/kare-pond.webp" width="720" height="1280" alt="Göletini canlandır" loading="lazy"></li>
+    <li><img src="img/kare-space.webp" width="720" height="1280" alt="Bir kenardan çık, karşıdan gir" loading="lazy"></li>
   </ul>
+  <p class="old">iPhone sürümü şimdilik daha eski; yeni dünyalar ve karakterler güncellemeyle gelecek.</p>
+  <img class="banner" src="img/afis-A.webp" width="1024" height="500" alt="Piko: Gölet Bulmacası. Zıpla, düşün, çiçeğe ulaş" loading="lazy">
   <ul class="chips"><li>İnternetsiz oynanır</li><li>Zorunlu reklam yok</li></ul>
   <a class="btn apple up" href="#indir">Piko'yu indir</a>
   <p class="help">Android'de oyun Google Play'de kapalı testte. “Uygulama bulunamadı” görürsen Play Store'daki hesabınla önce test grubuna katıl. Oyunu 14 gün silme. Takılırsan <a href="https://ig.me/m/arxes.studios">bize yaz</a>.</p>
